@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Richard Mariño Belen // IT Student &amp; Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/terminal.js" defer></script>
+  <script src="js/network.js" defer></script>
+  <script src="js/inspect-guard.js" defer></script>
+</head>
+<body>
+  <canvas id="net-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>~/richard-belen</span><span class="brand-cursor" aria-hidden="true"></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about"><span>01.</span>about</a>
+        <a href="#skills"><span>02.</span>stack</a>
+        <a href="#projects"><span>03.</span>projects</a>
+        <a href="#journey"><span>04.</span>credentials</a>
+        <a href="#contact"><span>05.</span>contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme" type="button" aria-label="Toggle color theme">mode: dark</button>
+        <button class="icon-btn" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">menu</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#about"><span>01.</span>about</a>
+      <a href="#skills"><span>02.</span>stack</a>
+      <a href="#projects"><span>03.</span>projects</a>
+      <a href="#journey"><span>04.</span>credentials</a>
+      <a href="#contact"><span>05.</span>contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero">
+      <div>
+        <div class="status-pill">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>STATUS: OPEN FOR IT INTERNSHIP</span>
+        </div>
+        <h1 class="hero-title">Richard<br><span class="accent-text">Mariño Belen</span></h1>
+        <p class="hero-role">
+          <strong>BS Information Technology student</strong> building reliable web applications, managing databases, and learning how to break systems responsibly through ethical hacking.
+        </p>
+        <div class="hero-meta">
+          <span>// <b>CvSU – Naic</b> (Class of 2027)</span>
+          <span>// <b>Naic, Cavite, PH</b></span>
+          <span>// <b>Web Dev &amp; Security</b></span>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="#projects">./view-projects</a>
+          <a class="btn" href="https://github.com/Chardddyyy" target="_blank" rel="noopener noreferrer">github/Chardddyyy</a>
+          <a class="btn" href="#contact">hire --intern</a>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TERMINAL -->
+      <div class="terminal" aria-label="Interactive developer terminal">
+        <div class="term-bar">
+          <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="term-title">richard@cvsu-naic: ~/portfolio</div>
+          <div class="term-title">bash</div>
+        </div>
+        <div class="term-body" id="term-body">
+          <div class="term-line">
+            <span class="term-prompt">richard@cvsu</span>:<span class="term-path">~</span>$ <span class="term-cmd">whoami --verbose</span>
+          </div>
+          <div class="term-out">
+            <div><span class="term-key">name</span>: <span class="term-val">"Richard Mariño Belen"</span></div>
+            <div><span class="term-key">role</span>: <span class="term-val">"IT Student · Web Developer"</span></div>
+            <div><span class="term-key">school</span>: <span class="term-val">"Cavite State University – Naic"</span></div>
+            <div><span class="term-key">focus</span>: <span class="term-val">["Full-Stack Web", "Databases", "Ethical Hacking"]</span></div>
+            <div><span class="term-key">cert</span>: <span class="term-ok">"Cisco Ethical Hacker (Jan 2026)"</span></div>
+            <div><span class="term-key">status</span>: <span class="term-ok">"Ready to ship real work as an IT intern"</span></div>
+          </div>
+          <div class="term-line text-muted-term">Type <span class="text-cyan-term">help</span> or click a command below to explore.</div>
+        </div>
+        <form class="term-input-row" id="term-form" autocomplete="off">
+          <span class="term-prompt">$</span>
+          <input type="text" id="term-input" maxlength="64" placeholder="Try: skills, projects, certs, contact, clear" aria-label="Terminal command input">
+        </form>
+        <div class="term-quick">
+          <button type="button" class="term-chip" data-cmd="help">help</button>
+          <button type="button" class="term-chip" data-cmd="skills">skills</button>
+          <button type="button" class="term-chip" data-cmd="projects">projects</button>
+          <button type="button" class="term-chip" data-cmd="certs">certs</button>
+          <button type="button" class="term-chip" data-cmd="contact">contact</button>
+          <button type="button" class="term-chip" data-cmd="clear">clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">01 // System Profile</span>
+          <h2>About Me</h2>
+        </div>
+        <span class="sec-sub">cat /etc/profile.d/richard.conf</span>
+      </div>
+      <div class="about-grid">
+        <div class="card about-copy">
+          <p>I’m a <strong>Bachelor of Science in Information Technology</strong> student at <strong>Cavite State University – Naic</strong>, graduating in September 2027. I have hands-on experience building web applications, managing databases, and exploring cloud tools.</p>
+          <p>Alongside software development, I actively practice <strong>ethical hacking and penetration testing</strong> to understand how web applications are secured from the inside out.</p>
+          <p>My background in <strong>ROTC military reserve leadership</strong> taught me discipline, clear communication, and accountability under pressure. I’m currently looking for an <strong>IT internship</strong> where I can ship real production work and keep learning fast.</p>
+        </div>
+        <div class="card">
+          <ul class="spec-list">
+            <li><span class="k">DEGREE</span><span class="v">BS Information Technology</span></li>
+            <li><span class="k">INSTITUTION</span><span class="v">CvSU – Naic</span></li>
+            <li><span class="k">GRADUATION</span><span class="v">Expected Sep 2027</span></li>
+            <li><span class="k">LOCATION</span><span class="v">Naic, Cavite, Philippines</span></li>
+            <li><span class="k">SECURITY</span><span class="v">Cisco &amp; TryHackMe</span></li>
+            <li><span class="k">LEADERSHIP</span><span class="v">ROTC Corps Commander</span></li>
+            <li><span class="k">AVAILABILITY</span><span class="v ok">● Seeking IT Internship</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">02 // Technical Stack</span>
+          <h2>Skills &amp; Capabilities</h2>
+        </div>
+        <span class="sec-sub">ls -la ./capabilities/</span>
+      </div>
+      <div class="skills-grid">
+        <div class="card">
+          <div class="skill-cat-head">
+            <h3>Frontend &amp; Web</h3>
+            <span class="skill-badge">UI / CLIENT</span>
+          </div>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
+          </div>
+          <p class="skill-note">Building responsive, clean interfaces and interactive web applications.</p>
+        </div>
+
+        <div class="card">
+          <div class="skill-cat-head">
+            <h3>Backend, Data &amp; Cloud</h3>
+            <span class="skill-badge">SERVER / DB</span>
+          </div>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">Databases</span>
+            <span class="tag">Cloud Tools</span>
+            <span class="tag">GitHub</span>
+          </div>
+          <p class="skill-note">Developing server-side logic, managing records databases, and version control workflows.</p>
+        </div>
+
+        <div class="card">
+          <div class="skill-cat-head">
+            <h3>Cybersecurity</h3>
+            <span class="skill-badge">OFFSEC / LABS</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Ethical Hacking</span>
+            <span class="tag">App PenTesting</span>
+            <span class="tag">Red Teaming</span>
+            <span class="tag">TryHackMe</span>
+          </div>
+          <p class="skill-note">Cisco Networking Academy certified with hands-on TryHackMe red teaming modules.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">03 // Deployments &amp; Code</span>
+          <h2>Projects</h2>
+        </div>
+        <span class="sec-sub">git log --stat --oneline</span>
+      </div>
+      <div class="projects-grid">
+        <article class="card proj-card">
+          <div>
+            <div class="proj-top">
+              <span class="proj-status">● CAMPUS PLATFORM</span>
+              <span class="proj-date">Aug – Sep 2026</span>
+            </div>
+            <h3>NSTP-RRMS</h3>
+            <div class="proj-org">Lead Developer · Cavite State University – Naic</div>
+            <p>National Service Training Program Records and Report Management System. Led the end-to-end development of the platform that centralizes and manages NSTP student records and administrative reports for the campus.</p>
+          </div>
+          <div>
+            <div class="tags mb-1">
+              <span class="tag">Web App</span>
+              <span class="tag">Database Management</span>
+              <span class="tag">Lead Developer</span>
+            </div>
+            <div class="proj-footer">
+              <span>role: lead-dev</span>
+              <span>scope: campus-wide</span>
+            </div>
+          </div>
+        </article>
+
+        <a class="card proj-card" href="https://github.com/Chardddyyy" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="proj-top">
+              <span class="proj-status">● PUBLIC REPOS</span>
+              <span class="proj-date">github.com</span>
+            </div>
+            <h3>More on GitHub</h3>
+            <div class="proj-org">github.com/Chardddyyy</div>
+            <p>Explore my public repositories, web development builds, database projects, and security/coding experiments directly on GitHub.</p>
+          </div>
+          <div>
+            <div class="tags mb-1">
+              <span class="tag">HTML/CSS/JS</span>
+              <span class="tag">PHP</span>
+              <span class="tag">React</span>
+              <span class="tag">Experiments</span>
+            </div>
+            <div class="proj-footer">
+              <span>open external</span>
+              <span class="proj-link">Browse repositories &rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS / JOURNEY -->
+    <section id="journey">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">04 // Credentials &amp; Logs</span>
+          <h2>Education, Certifications &amp; Leadership</h2>
+        </div>
+        <span class="sec-sub">journalctl --unit=career</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Credential categories">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="edu">Education (3)</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="certs">Certifications (3)</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="lead">Leadership (3)</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-edu" role="tabpanel">
+        <ul class="timeline">
+          <li>
+            <div>
+              <div class="tl-title">BS Information Technology</div>
+              <div class="tl-sub">Cavite State University – Naic</div>
+            </div>
+            <span class="tl-date">Expected Sep 2027</span>
+          </li>
+          <li>
+            <div>
+              <div class="tl-title">Senior High School – ICT Track (Rank 3)</div>
+              <div class="tl-sub">South East-Asia Institute of Trade and Technology</div>
+            </div>
+            <span class="tl-date">Graduated Jul 2023</span>
+          </li>
+          <li>
+            <div>
+              <div class="tl-title">Junior High School</div>
+              <div class="tl-sub">Golden Acres National High School</div>
+            </div>
+            <span class="tl-date">Graduated Jul 2021</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" id="tab-certs" role="tabpanel">
+        <ul class="timeline">
+          <li>
+            <div>
+              <div class="tl-title">Ethical Hacker Certification</div>
+              <div class="tl-sub">Cisco Networking Academy</div>
+            </div>
+            <span class="tl-date">Jan 2026</span>
+          </li>
+          <li>
+            <div>
+              <div class="tl-title">Application Penetration Testing &amp; Red Teaming Modules</div>
+              <div class="tl-sub">TryHackMe</div>
+            </div>
+            <span class="tl-date">2025</span>
+          </li>
+          <li>
+            <div>
+              <div class="tl-title">NC III Driving (Passenger Buses &amp; Straight Trucks)</div>
+              <div class="tl-sub">TESDA</div>
+            </div>
+            <span class="tl-date">Sep 2026</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" id="tab-lead" role="tabpanel">
+        <ul class="timeline">
+          <li>
+            <div>
+              <div class="tl-title">Corps Commander</div>
+              <div class="tl-sub">CvSU Naic ROTC Unit</div>
+            </div>
+            <span class="tl-date">ROTC</span>
+          </li>
+          <li>
+            <div>
+              <div class="tl-title">Brigade Commander – Advance ROTC Academic Phase Training (ARAPT)</div>
+              <div class="tl-sub">Camp General Macario Sakay</div>
+            </div>
+            <span class="tl-date">14 days</span>
+          </li>
+          <li>
+            <div>
+              <div class="tl-title">Class Signal – ROTC Summer Camp Training (RSCT)</div>
+              <div class="tl-sub">Camp General Macario Sakay</div>
+            </div>
+            <span class="tl-date">28 days</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">05 // Establish Connection</span>
+          <h2>Let’s Work Together</h2>
+        </div>
+        <span class="sec-sub">ping richardbelen99@gmail.com</span>
+      </div>
+      <div class="card contact-box">
+        <div>
+          <span class="mono contact-eyebrow">// OPEN FOR IT INTERNSHIP &amp; COLLABORATION</span>
+          <a class="contact-mail" href="mailto:richardbelen99@gmail.com">richardbelen99@gmail.com</a>
+          <div class="btns">
+            <button class="btn primary" id="copy" type="button">copy --email</button>
+            <a class="btn" href="mailto:richardbelen99@gmail.com">mailto:richard</a>
+          </div>
+        </div>
+        <div class="contact-cards">
+          <a class="contact-row" href="tel:+639858337254">
+            <span class="label">PHONE</span>
+            <span class="val">+63 985 833 7254</span>
+          </a>
+          <a class="contact-row" href="https://github.com/Chardddyyy" target="_blank" rel="noopener noreferrer">
+            <span class="label">GITHUB</span>
+            <span class="val">github.com/Chardddyyy</span>
+          </a>
+          <div class="contact-row">
+            <span class="label">LOCATION</span>
+            <span class="val">Naic, Cavite, Philippines</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Richard Mariño Belen · Built with HTML, CSS &amp; JS · Naic, Cavite, Philippines
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite">Email copied to clipboard</div>
+</body>
+</html>
